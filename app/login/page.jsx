@@ -28,6 +28,7 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
+      window.dispatchEvent(new Event("insitu-auth-changed"));
       router.push("/");
       router.refresh();
     } catch {
