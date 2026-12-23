@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 export default function Header() {
   const router = useRouter();
-  const pathname = usePathname();
   const [user, setUser] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -27,12 +26,17 @@ export default function Header() {
       loadUser();
     }, 0);
     return () => clearTimeout(timer);
-  }, [loadUser, pathname]);
+  }, [loadUser]);
 
+  // Refresh auth whenever login/logout dispatches this event
   useEffect(() => {
     const handler = () => loadUser();
     window.addEventListener("insitu-auth-changed", handler);
-    return () => window.removeEventListener("insitu-auth-changed", handler);
+    window.addEventListener("focus", handler);
+    return () => {
+      window.removeEventListener("insitu-auth-changed", handler);
+      window.removeEventListener("focus", handler);
+    };
   }, [loadUser]);
 
   async function handleLogout() {

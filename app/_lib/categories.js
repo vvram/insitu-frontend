@@ -1,9 +1,11 @@
 // app/_lib/categories.js
-
+import { connection } from "next/server";
 import { wpFetch } from "./api";
 import { decodeHtml, normalize } from "./format";
 
 export async function getCategories() {
+  await connection(); // <-- ADDED: allows uncached fetch during dynamic render
+
   try {
     const cats = await wpFetch("/tender_category?per_page=100");
     return cats.map((c) => ({
