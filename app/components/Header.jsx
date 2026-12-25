@@ -64,7 +64,11 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800/80 backdrop-blur">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-3" onClick={closeMobile}>
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          onClick={closeMobile}
+        >
           <div className="w-9 h-9 rounded-lg border border-sky-400/80 bg-sky-500/10 flex items-center justify-center font-bold text-sky-400">
             N
           </div>
@@ -162,8 +166,8 @@ export default function Header() {
         <div className="md:hidden border-t border-slate-800 bg-slate-950 px-6 py-5 space-y-4">
           {loaded && user && (
             <div className="text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300">
-              Logged in as <strong className="text-white">{user.username}</strong>{" "}
-              ·{" "}
+              Logged in as{" "}
+              <strong className="text-white">{user.username}</strong> ·{" "}
               <span
                 className={
                   user.is_pro
