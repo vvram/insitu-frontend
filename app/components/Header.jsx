@@ -56,17 +56,14 @@ export default function Header() {
     router.refresh();
   }
 
-  function closeMobile() {
-    setMobileOpen(false);
-  }
+  const closeMobile = () => setMobileOpen(false);
 
   return (
     <header className="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800/80 backdrop-blur">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* Brand */}
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 shrink-0"
           onClick={closeMobile}
         >
           <div className="w-9 h-9 rounded-lg border border-sky-400/80 bg-sky-500/10 flex items-center justify-center font-bold text-sky-400">
@@ -83,7 +80,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7 text-sm">
+        <nav className="hidden lg:flex items-center gap-5 text-sm">
           <Link href="/" className="text-slate-300 hover:text-white transition">
             Tenders
           </Link>
@@ -93,10 +90,34 @@ export default function Header() {
           >
             Expired Tenders
           </Link>
+          <Link
+            href="/about"
+            className="text-slate-300 hover:text-white transition"
+          >
+            About Us
+          </Link>
+          <Link
+            href="/contact"
+            className="text-slate-300 hover:text-white transition"
+          >
+            Contact
+          </Link>
+          <Link
+            href="/privacy-policy"
+            className="text-slate-300 hover:text-white transition"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms-conditions"
+            className="text-slate-300 hover:text-white transition"
+          >
+            Terms
+          </Link>
 
           {loaded && user ? (
             <>
-              <span className="text-xs px-2.5 py-1 rounded-full border border-slate-700 bg-slate-900 text-slate-300">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-slate-700 bg-slate-900 text-slate-300 whitespace-nowrap">
                 {user.username}
                 {" · "}
                 <span
@@ -127,7 +148,7 @@ export default function Header() {
               </Link>
               <Link
                 href="/subscribe"
-                className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition shadow-sm"
+                className="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap"
               >
                 Subscribe
               </Link>
@@ -135,35 +156,29 @@ export default function Header() {
           )}
         </nav>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Hamburger */}
         <button
           type="button"
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className="md:hidden inline-flex flex-col justify-center items-center w-10 h-10 rounded-lg border border-slate-700 bg-slate-900/70 text-white"
+          className="lg:hidden inline-flex flex-col justify-center items-center w-10 h-10 rounded-lg border border-slate-700 bg-slate-900/70 text-white shrink-0"
         >
           <span
-            className={`block w-5 h-0.5 bg-white transition-transform ${
-              mobileOpen ? "translate-y-1.5 rotate-45" : ""
-            }`}
+            className={`block w-5 h-0.5 bg-white transition-transform ${mobileOpen ? "translate-y-1.5 rotate-45" : ""}`}
           />
           <span
-            className={`block w-5 h-0.5 bg-white mt-1 transition-opacity ${
-              mobileOpen ? "opacity-0" : "opacity-100"
-            }`}
+            className={`block w-5 h-0.5 bg-white mt-1 transition-opacity ${mobileOpen ? "opacity-0" : "opacity-100"}`}
           />
           <span
-            className={`block w-5 h-0.5 bg-white mt-1 transition-transform ${
-              mobileOpen ? "-translate-y-1.5 -rotate-45" : ""
-            }`}
+            className={`block w-5 h-0.5 bg-white mt-1 transition-transform ${mobileOpen ? "-translate-y-1.5 -rotate-45" : ""}`}
           />
         </button>
       </div>
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-6 py-5 space-y-4">
+        <div className="lg:hidden border-t border-slate-800 bg-slate-950 px-6 py-5 space-y-4">
           {loaded && user && (
             <div className="text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300">
               Logged in as{" "}
@@ -187,13 +202,40 @@ export default function Header() {
           >
             Tenders
           </Link>
-
           <Link
             href="/expired-tenders"
             onClick={closeMobile}
             className="block text-slate-200 hover:text-white text-sm font-medium"
           >
             Expired Tenders
+          </Link>
+          <Link
+            href="/about"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            About Us
+          </Link>
+          <Link
+            href="/contact"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            Contact Us
+          </Link>
+          <Link
+            href="/privacy-policy"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms-conditions"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            Terms & Conditions
           </Link>
 
           {loaded && user ? (
