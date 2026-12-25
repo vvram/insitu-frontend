@@ -8,6 +8,7 @@ export default function Header() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [loaded, setLoaded] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const loadUser = useCallback(async () => {
     try {
@@ -28,7 +29,6 @@ export default function Header() {
     return () => clearTimeout(timer);
   }, [loadUser]);
 
-  // Refresh auth whenever login/logout dispatches this event
   useEffect(() => {
     const handler = () => loadUser();
     window.addEventListener("insitu-auth-changed", handler);
@@ -39,18 +39,32 @@ export default function Header() {
     };
   }, [loadUser]);
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
+    setMobileOpen(false);
     window.dispatchEvent(new Event("insitu-auth-changed"));
     router.push("/");
     router.refresh();
   }
 
+  function closeMobile() {
+    setMobileOpen(false);
+  }
+
   return (
     <header className="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800/80 backdrop-blur">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
+        {/* Brand */}
+        <Link href="/" className="flex items-center gap-3" onClick={closeMobile}>
           <div className="w-9 h-9 rounded-lg border border-sky-400/80 bg-sky-500/10 flex items-center justify-center font-bold text-sky-400">
             N
           </div>
@@ -64,6 +78,7 @@ export default function Header() {
           </div>
         </Link>
 
+        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-7 text-sm">
           <Link href="/" className="text-slate-300 hover:text-white transition">
             Tenders
@@ -115,7 +130,96 @@ export default function Header() {
             </>
           )}
         </nav>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((v) => !v)}
+          className="md:hidden inline-flex flex-col justify-center items-center w-10 h-10 rounded-lg border border-slate-700 bg-slate-900/70 text-white"
+        >
+          <span
+            className={`block w-5 h-0.5 bg-white transition-transform ${
+              mobileOpen ? "translate-y-1.5 rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`block w-5 h-0.5 bg-white mt-1 transition-opacity ${
+              mobileOpen ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`block w-5 h-0.5 bg-white mt-1 transition-transform ${
+              mobileOpen ? "-translate-y-1.5 -rotate-45" : ""
+            }`}
+          />
+        </button>
       </div>
+
+      {/* Mobile Menu Panel */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-6 py-5 space-y-4">
+          {loaded && user && (
+            <div className="text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300">
+              Logged in as <strong className="text-white">{user.username}</strong>{" "}
+              ·{" "}
+              <span
+                className={
+                  user.is_pro
+                    ? "text-emerald-400 font-semibold"
+                    : "text-amber-400 font-semibold"
+                }
+              >
+                {user.is_pro ? "PRO" : user.status?.toUpperCase() || "FREE"}
+              </span>
+            </div>
+          )}
+
+          <Link
+            href="/"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            Tenders
+          </Link>
+
+          <Link
+            href="/expired-tenders"
+            onClick={closeMobile}
+            className="block text-slate-200 hover:text-white text-sm font-medium"
+          >
+            Expired Tenders
+          </Link>
+
+          {loaded && user ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full text-left text-slate-200 hover:text-white text-sm font-medium"
+            >
+              Logout
+            </button>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                onClick={closeMobile}
+                className="block text-slate-200 hover:text-white text-sm font-medium"
+              >
+                Login
+              </Link>
+              <Link
+                href="/subscribe"
+                onClick={closeMobile}
+                className="block text-center bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-4 py-2.5 rounded-lg transition"
+              >
+                Subscribe
+              </Link>
+            </>
+          )}
+        </div>
+      )}
     </header>
   );
 }
