@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import CategorySidebar from "./CategorySidebar";
 import TenderCard from "./TenderCard";
 import EmptyState from "./EmptyState";
@@ -12,8 +13,18 @@ export default function TenderExplorer({
   categories,
   title = "Active Tenders",
 }) {
+  const searchParams = useSearchParams();
   const [selectedCat, setSelectedCat] = useState(null);
   const [search, setSearch] = useState("");
+
+  // Sync ?q= from hero search (deferred to avoid synchronous setState in effect)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const q = searchParams.get("q") || "";
+      if (q) setSearch(q);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [searchParams]);
 
   const { countMap, total } = useMemo(() => {
     const map = {};

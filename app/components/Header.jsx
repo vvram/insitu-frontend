@@ -59,7 +59,7 @@ export default function Header() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0A1E3C] text-white border-b border-blue-900/40 backdrop-blur">
+    <header className="sticky top-0 z-50 bg-slate-900/95 text-white border-b border-slate-800 backdrop-blur-md shadow-lg shadow-slate-950/20">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"

@@ -7,6 +7,18 @@ import { decodeHtml, getDaysUntil, formatDate } from "../../_lib/format";
 import { getServerToken, getServerUser } from "../../_lib/auth";
 import TenderDocuments from "../../components/TenderDocuments";
 
+function formatMoney(raw) {
+  if (!raw) return "—";
+  const str = String(raw).trim();
+  if (/[a-zA-Z]/.test(str)) return str; // e.g. "Refer Doc"
+  const num = Number(str.replace(/[^0-9.]/g, ""));
+  if (!num || Number.isNaN(num)) return str;
+  const hasRupee = str.includes("₹");
+  return `${hasRupee ? "" : "₹ "}${num.toLocaleString("en-IN", {
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 function SpecRow({ label, children, valueClass = "" }) {
   return (
     <div className="grid grid-cols-[140px_1fr] gap-4 px-5 py-3 text-sm">
@@ -36,12 +48,12 @@ async function DetailContent({ params }) {
   const locked = !isPro;
 
   return (
-    <div>
+    <div className="scroll-mt-20">
       {/* Header */}
-      <section className="bg-[#0A1E3C] text-white border-b border-blue-900/40">
-        <div className="max-w-6xl mx-auto px-6 py-9">
+      <section className="bg-slate-900 text-white border-b border-slate-800">
+        <div className="max-w-6xl mx-auto px-6 py-7">
           <nav
-            className="flex items-center gap-2 text-[12px] text-slate-400 mb-5"
+            className="flex items-center gap-2 text-[12px] text-slate-400 mb-4"
             aria-label="Breadcrumb"
           >
             <Link href="/" className="hover:text-sky-300 transition">
@@ -55,7 +67,7 @@ async function DetailContent({ params }) {
             </span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-[11px] font-bold uppercase tracking-[0.12em] px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
               {category}
             </span>
@@ -76,17 +88,17 @@ async function DetailContent({ params }) {
             )}
           </div>
 
-          <h1 className="text-xl md:text-3xl font-extrabold leading-tight text-white max-w-4xl">
+          <h1 className="text-lg md:text-2xl font-extrabold leading-snug text-white max-w-4xl">
             {title}
           </h1>
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 py-9 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-7 items-start">
+      <section className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-7 items-start">
         <div className="space-y-5">
           {/* Specification */}
           <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100">
+            <div className="px-5 py-3 border-b border-slate-100">
               <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Tender Specification
               </h2>
@@ -112,14 +124,14 @@ async function DetailContent({ params }) {
                 {formatDate(meta.closing_date)}
               </SpecRow>
               <SpecRow label="Bid Value" valueClass="text-sky-700 font-bold">
-                {decodeHtml(meta.value) || "—"}
+                {formatMoney(meta.value)}
               </SpecRow>
-              <SpecRow label="EMD">{decodeHtml(meta.emd) || "—"}</SpecRow>
+              <SpecRow label="EMD">{formatMoney(meta.emd)}</SpecRow>
               <SpecRow label="Site Visit Date">
                 {meta.site_visit_date ? formatDate(meta.site_visit_date) : "—"}
               </SpecRow>
               <SpecRow label="Document Fee">
-                {decodeHtml(meta.document_fee) || "—"}
+                {formatMoney(meta.document_fee)}
               </SpecRow>
               <SpecRow label="Contact Person">
                 {decodeHtml(meta.contact_person) || "—"}
@@ -129,7 +141,7 @@ async function DetailContent({ params }) {
 
           {meta.quick_summary && (
             <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-100">
+              <div className="px-5 py-3 border-b border-slate-100">
                 <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                   Quick Summary
                 </h2>
@@ -142,7 +154,7 @@ async function DetailContent({ params }) {
 
           {meta.eligibility && (
             <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-100">
+              <div className="px-5 py-3 border-b border-slate-100">
                 <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                   Eligibility Checklist
                 </h2>
@@ -154,7 +166,7 @@ async function DetailContent({ params }) {
           )}
 
           <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-100">
+            <div className="px-5 py-3 border-b border-slate-100">
               <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                 Tender Description
               </h2>
@@ -186,26 +198,44 @@ async function DetailContent({ params }) {
           <div
             className={`rounded-lg border p-5 ${
               isPro
-                ? "bg-emerald-50 border-emerald-200"
-                : "bg-amber-50 border-amber-200"
+                ? "bg-slate-900 border-emerald-500/40"
+                : "bg-slate-900 border-amber-500/40"
             }`}
           >
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
               Access Status
             </p>
             <p
-              className={`mt-2 font-bold text-base ${isPro ? "text-emerald-700" : "text-amber-700"}`}
+              className={`mt-2 font-bold text-base ${
+                isPro ? "text-emerald-400" : "text-amber-300"
+              }`}
             >
               {isPro ? "Pro Subscriber Active" : "Guest / Free View"}
             </p>
-            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
               {isPro
                 ? "You can download all attached tender documents."
                 : "Login with a Pro account to unlock documents."}
             </p>
+            {!isPro && (
+              <div className="flex gap-2 mt-4">
+                <Link
+                  href="/login"
+                  className="flex-1 text-center py-2 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/subscribe"
+                  className="flex-1 text-center py-2 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition"
+                >
+                  Unlock Pro
+                </Link>
+              </div>
+            )}
           </div>
 
-          <div className="bg-[#0A1E3C] text-white rounded-lg p-5 border border-blue-900/40">
+          <div className="bg-slate-900 text-white rounded-lg p-5 border border-slate-800">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-sky-300">
               Need Help?
             </p>
