@@ -59,7 +59,7 @@ export default function Header() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-950 text-white border-b border-slate-800/80 backdrop-blur">
+    <header className="sticky top-0 z-50 bg-[#0A1E3C] text-white border-b border-blue-900/40 backdrop-blur">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -117,7 +117,7 @@ export default function Header() {
 
           {loaded && user ? (
             <>
-              <span className="text-xs px-2.5 py-1 rounded-full border border-slate-700 bg-slate-900 text-slate-300 whitespace-nowrap">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-blue-800 bg-[#112240] text-slate-300 whitespace-nowrap">
                 {user.username}
                 {" · "}
                 <span
@@ -162,7 +162,7 @@ export default function Header() {
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
-          className="lg:hidden inline-flex flex-col justify-center items-center w-10 h-10 rounded-lg border border-slate-700 bg-slate-900/70 text-white shrink-0"
+          className="lg:hidden inline-flex flex-col justify-center items-center w-10 h-10 rounded-lg border border-blue-800 bg-[#112240] text-white shrink-0"
         >
           <span
             className={`block w-5 h-0.5 bg-white transition-transform ${mobileOpen ? "translate-y-1.5 rotate-45" : ""}`}
@@ -178,9 +178,9 @@ export default function Header() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-800 bg-slate-950 px-6 py-5 space-y-4">
+        <div className="lg:hidden border-t border-blue-900/40 bg-[#0A1E3C] px-6 py-5 space-y-4">
           {loaded && user && (
-            <div className="text-xs px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300">
+            <div className="text-xs px-3 py-2 rounded-lg border border-blue-800 bg-[#112240] text-slate-300">
               Logged in as{" "}
               <strong className="text-white">{user.username}</strong> ·{" "}
               <span

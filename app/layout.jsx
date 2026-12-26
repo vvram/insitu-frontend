@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className="bg-slate-50 text-slate-900 antialiased"
       >
-        <Suspense fallback={<div className="h-16 bg-slate-950" />}>
+        <Suspense fallback={<div className="h-16 bg-[#0A1E3C]" />}>
           <Header />
         </Suspense>
         <main className="min-h-[calc(100vh-200px)]">{children}</main>

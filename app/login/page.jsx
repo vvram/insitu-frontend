@@ -39,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-[80vh] grid lg:grid-cols-2">
-      <div className="hidden lg:flex flex-col justify-between bg-slate-950 text-white p-12 border-r border-slate-800">
+      <div className="hidden lg:flex flex-col justify-between bg-[#0A1E3C] text-white p-12 border-r border-blue-900/40">
         <div>
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-sky-400 mb-4">
             In-Situ Tender Trade
@@ -100,7 +100,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-slate-950 hover:bg-slate-900 text-white font-semibold text-sm transition disabled:opacity-60"
+              className="w-full py-3 rounded-lg bg-[#0A1E3C] hover:bg-[#112240] text-white font-semibold text-sm transition disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>

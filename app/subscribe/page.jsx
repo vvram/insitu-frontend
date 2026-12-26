@@ -62,7 +62,7 @@ export default function SubscribePage() {
 
   return (
     <div>
-      <section className="bg-slate-950 text-white py-16 px-6 border-b border-slate-800 text-center">
+      <section className="bg-[#0A1E3C] text-white py-16 px-6 border-b border-blue-900/40 text-center">
         <div className="max-w-4xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-sky-300 bg-sky-500/10 border border-sky-500/30 px-4 py-1.5 rounded-full mb-4">
             Pro Membership
@@ -193,7 +193,7 @@ export default function SubscribePage() {
 
       <dialog
         ref={dialogRef}
-        className="rounded-2xl p-8 max-w-lg w-full backdrop:bg-slate-950/75 border-0 shadow-2xl"
+        className="rounded-2xl p-8 max-w-lg w-full backdrop:bg-[#0A1E3C]/75 border-0 shadow-2xl"
       >
         <div className="text-center">
           <div className="text-4xl mb-2">🎉</div>

@@ -8,7 +8,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div>
-      <section className="bg-slate-950 text-white py-16 px-6 border-b border-slate-800 text-center">
+      <section className="bg-[#0A1E3C] text-white py-16 px-6 border-b border-blue-900/40 text-center">
         <div className="max-w-4xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-sky-300 bg-sky-500/10 border border-sky-500/30 px-4 py-1.5 rounded-full mb-4">
             Get in Touch

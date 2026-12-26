@@ -4,15 +4,21 @@ import { wpFetch } from "./api";
 import { decodeHtml, normalize } from "./format";
 
 export async function getCategories() {
-  await connection(); // <-- ADDED: allows uncached fetch during dynamic render
+  await connection();
 
   try {
     const cats = await wpFetch("/tender_category?per_page=100");
-    return cats.map((c) => ({
-      id: c.id,
-      name: decodeHtml(c.name),
-      slug: c.slug,
-    }));
+    return cats
+      .map((c) => ({
+        id: c.id,
+        name: decodeHtml(c.name),
+        slug: c.slug,
+        order: Number(c.category_order || 9999),
+      }))
+      .sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        return a.name.localeCompare(b.name);
+      });
   } catch (err) {
     console.error("getCategories failed:", err);
     return [];

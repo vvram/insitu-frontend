@@ -1,45 +1,66 @@
 "use client";
+
 import { decodeHtml, normalize } from "../_lib/format";
 
-export default function CategorySidebar({ categories, selectedCat, onSelect }) {
+export default function CategorySidebar({
+  categories,
+  selectedCat,
+  onSelect,
+  counts = {},
+  total = 0,
+}) {
   return (
-    <aside className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-      <button
-        onClick={() => onSelect(null)}
-        className={`w-full py-3 px-4 rounded-full text-sm font-bold uppercase tracking-wide transition mb-5 ${
-          selectedCat === null
-            ? "bg-slate-900 text-white"
-            : "bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100"
-        }`}
-      >
-        All Tenders
-      </button>
+    <aside className="bg-white border border-slate-200 rounded-lg lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+      <div className="px-4 py-3.5 border-b border-slate-100">
+        <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+          Categories
+        </h3>
+      </div>
 
-      <h3 className="text-xs font-bold uppercase tracking-widest text-slate-600 text-center mb-4">
-        Categories
-      </h3>
+      <nav className="p-2 space-y-0.5">
+        <button
+          onClick={() => onSelect(null)}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-[13px] transition ${
+            selectedCat === null
+              ? "bg-[#112240] text-white font-semibold"
+              : "text-slate-700 hover:bg-slate-50"
+          }`}
+        >
+          <span>All Tenders</span>
+          <span
+            className={`text-[11px] font-mono ${selectedCat === null ? "text-white/70" : "text-slate-400"}`}
+          >
+            {total}
+          </span>
+        </button>
 
-      <div className="grid grid-cols-2 gap-2">
         {categories.map((cat) => {
           const active =
             selectedCat &&
             (Number(selectedCat.id) === Number(cat.id) ||
               normalize(selectedCat.name) === normalize(cat.name));
+          const count = counts[normalize(cat.name)] || 0;
+
           return (
             <button
               key={cat.id}
               onClick={() => onSelect(cat)}
-              className={`py-2.5 px-3 rounded-full text-xs font-semibold text-center leading-tight transition border ${
+              className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md text-[13px] text-left transition ${
                 active
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-slate-700 border-slate-200 hover:border-sky-400 hover:text-sky-700"
+                  ? "bg-[#112240] text-white font-semibold"
+                  : "text-slate-700 hover:bg-slate-50"
               }`}
             >
-              {decodeHtml(cat.name)}
+              <span className="truncate">{decodeHtml(cat.name)}</span>
+              <span
+                className={`text-[11px] font-mono shrink-0 ${active ? "text-white/70" : "text-slate-400"}`}
+              >
+                {count}
+              </span>
             </button>
           );
         })}
-      </div>
+      </nav>
     </aside>
   );
 }

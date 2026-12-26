@@ -1,4 +1,3 @@
-// app/expired-tenders/page.jsx
 import { Suspense } from "react";
 import TenderExplorer from "../components/TenderExplorer";
 import { getExpiredTenders } from "../_lib/tenders";
@@ -22,12 +21,15 @@ async function ExpiredSection() {
 export default function ExpiredTendersPage() {
   return (
     <div>
-      <section className="bg-slate-950 text-white py-14 px-6 border-b border-slate-800 text-center">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
+      <section className="bg-[#0A1E3C] text-white border-b border-blue-900/40">
+        <div className="max-w-7xl mx-auto px-6 py-10">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300 border border-sky-500/30 bg-sky-500/10 px-3 py-1 rounded">
+            Archive
+          </span>
+          <h1 className="mt-4 text-2xl md:text-3xl font-extrabold text-white">
             Expired Tenders
           </h1>
-          <p className="text-slate-300 text-base">
+          <p className="mt-2 text-slate-400 text-sm md:text-base">
             Past in-situ machining tenders that have already closed.
           </p>
         </div>
@@ -35,7 +37,7 @@ export default function ExpiredTendersPage() {
 
       <Suspense
         fallback={
-          <div className="max-w-7xl mx-auto px-6 py-16 text-center text-slate-500">
+          <div className="max-w-7xl mx-auto px-6 py-16 text-center text-slate-500 text-sm">
             Loading expired tenders...
           </div>
         }
