@@ -1,4 +1,5 @@
 // app/layout.jsx
+import "unbadge";
 import "./globals.css";
 import { Suspense } from "react";
 import Header from "./components/Header";
