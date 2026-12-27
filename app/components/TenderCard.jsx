@@ -98,7 +98,7 @@ export default function TenderCard({ tender }) {
       <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
         <Link
           href={`/tenders/${tender.slug}`}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-[13px] font-semibold py-2.5 rounded-md transition"
+          className="flex-1 h-11 inline-flex items-center justify-center gap-1.5 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white text-[13px] font-semibold py-2.5 rounded-md transition"
         >
           View Details <span aria-hidden>→</span>
         </Link>
