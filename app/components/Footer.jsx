@@ -77,7 +77,7 @@ export default function Footer() {
 
         <div className="mt-6 pt-5 border-t border-blue-900/40 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
           <span>&copy; {year} IN-SITU TENDER TRADE. All rights reserved.</span>
-          <span>Made in India · B2B Tender Intelligence</span>
+          <span>Powerd by:www.ramvvram.com</span>
         </div>
       </div>
     </footer>
