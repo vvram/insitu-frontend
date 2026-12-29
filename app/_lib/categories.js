@@ -1,3 +1,5 @@
+// app/_lib/categories.js
+
 import { cache } from "react";
 import { connection } from "next/server";
 import { wpFetch } from "./api";
@@ -6,7 +8,9 @@ import { decodeHtml, normalize } from "./format";
 export const getCategories = cache(async () => {
   await connection();
   try {
-    const cats = await wpFetch("/tender_category?per_page=100");
+    const cats = await wpFetch("/tender_category?per_page=100", {
+      revalidate: 3600,
+    });
     return cats
       .map((c) => ({
         id: c.id,
@@ -25,6 +29,7 @@ export const getCategories = cache(async () => {
 });
 
 export function getTenderCategoryList(tender) {
+  // ... unchanged from Step 1 ...
   const map = new Map();
 
   const embedded = tender?._embedded?.["wp:term"];

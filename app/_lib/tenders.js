@@ -10,7 +10,9 @@ function attachCategories(tender) {
 
 export const getActiveTenders = cache(async () => {
   await connection();
-  const tenders = await wpFetch("/tender?per_page=100&_embed");
+  const tenders = await wpFetch("/tender?per_page=100&_embed", {
+    revalidate: 300,
+  });
   const today = getTodayLocalISO();
 
   return tenders
@@ -28,7 +30,9 @@ export const getActiveTenders = cache(async () => {
 
 export const getExpiredTenders = cache(async () => {
   await connection();
-  const tenders = await wpFetch("/tender?per_page=100&_embed");
+  const tenders = await wpFetch("/tender?per_page=100&_embed", {
+    revalidate: 300,
+  });
   const today = getTodayLocalISO();
 
   return tenders
@@ -45,6 +49,7 @@ export const getExpiredTenders = cache(async () => {
 });
 
 export const getTenderBySlug = cache(async (slug, token) => {
+  // NOT cached — response depends on the logged-in user's Pro status
   await connection();
   const data = await wpFetch(
     `/tender?slug=${encodeURIComponent(slug)}&_embed`,
