@@ -1,4 +1,4 @@
-// app/_lib/tenders.js
+import { cache } from "react";
 import { connection } from "next/server";
 import { wpFetch } from "./api";
 import { getTodayLocalISO } from "./format";
@@ -8,7 +8,7 @@ function attachCategories(tender) {
   return { ...tender, categoryList: getTenderCategoryList(tender) };
 }
 
-export async function getActiveTenders() {
+export const getActiveTenders = cache(async () => {
   await connection();
   const tenders = await wpFetch("/tender?per_page=100&_embed");
   const today = getTodayLocalISO();
@@ -24,9 +24,9 @@ export async function getActiveTenders() {
         b?.tender_meta?.closing_date || "9999-12-31",
       ),
     );
-}
+});
 
-export async function getExpiredTenders() {
+export const getExpiredTenders = cache(async () => {
   await connection();
   const tenders = await wpFetch("/tender?per_page=100&_embed");
   const today = getTodayLocalISO();
@@ -42,11 +42,14 @@ export async function getExpiredTenders() {
         a?.tender_meta?.closing_date || "",
       ),
     );
-}
+});
 
-export async function getTenderBySlug(slug) {
-  await connection(); // <-- ADDED: stops prerender warning
-  const data = await wpFetch(`/tender?slug=${encodeURIComponent(slug)}&_embed`);
+export const getTenderBySlug = cache(async (slug, token) => {
+  await connection();
+  const data = await wpFetch(
+    `/tender?slug=${encodeURIComponent(slug)}&_embed`,
+    { token },
+  );
   if (!data?.[0]) return null;
   return attachCategories(data[0]);
-}
+});
