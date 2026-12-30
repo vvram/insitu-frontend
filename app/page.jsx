@@ -247,7 +247,7 @@ async function HeroStats() {
         {items.map((it, idx) => (
           <div
             key={it.label}
-            className={`flex items-center gap-2.5 ${
+            className={`flex items-center gap-2.5 min-w-0 ${
               idx > 0 ? "md:border-l md:border-slate-700/50 md:pl-4" : ""
             }`}
           >
@@ -269,7 +269,7 @@ async function HeroStats() {
                   </span>
                 )}
               </div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 mt-1 leading-none">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 mt-1 leading-none truncate">
                 {it.label}
               </div>
             </div>
@@ -326,7 +326,7 @@ export default function HomePage() {
     <>
       {/* HERO */}
       <section
-        className="relative overflow-hidden text-white border-b border-slate-800"
+        className="relative overflow-x-hidden text-white border-b border-slate-800"
         style={{
           background:
             "radial-gradient(ellipse at 15% 0%, rgba(14,165,233,0.22), transparent 55%), radial-gradient(ellipse at 85% 100%, rgba(56,189,248,0.12), transparent 55%), #0F172A",
@@ -346,23 +346,23 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative max-w-7xl mx-auto px-6 py-14 md:py-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
             {/* LEFT */}
-            <div>
+            <div className="min-w-0 w-full">
               <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300 border border-sky-500/30 bg-sky-500/10 px-3 py-1 rounded">
                 <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
                 India&apos;s Dedicated Tender Portal
               </span>
 
-              <h1 className="mt-5 text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
+              <h1 className="mt-5 break-words text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.08] text-white">
                 In-Situ Machining Tenders,{" "}
                 <span className="bg-gradient-to-r from-sky-400 via-sky-300 to-cyan-300 bg-clip-text text-transparent">
                   Curated &amp; Verified.
                 </span>
               </h1>
 
-              <p className="mt-4 text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed">
+              <p className="mt-4 break-words text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed">
                 Live opportunities from NTPC, ONGC, BHEL, IOCL and other PSU
                 buyers — tender IDs, deadlines, bid values and downloadable
                 documents in one place.
@@ -371,7 +371,7 @@ export default function HomePage() {
               {/* Search */}
               <form action="/" method="get" className="mt-7 w-full max-w-xl">
                 <div className="flex flex-col sm:flex-row gap-2">
-                  <div className="relative flex-1">
+                  <div className="relative w-full sm:flex-1">
                     <svg
                       className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
                       width="16"
@@ -390,12 +390,12 @@ export default function HomePage() {
                       name="q"
                       placeholder="Search tender ID, organisation or scope..."
                       aria-label="Search tenders"
-                      className="w-full h-12 bg-slate-800/80 border border-slate-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 text-white placeholder:text-slate-400 text-sm rounded-lg pl-10 pr-4 outline-none transition"
+                      className="w-full h-12 min-h-[48px] bg-slate-800/80 border border-slate-700 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/30 text-white placeholder:text-slate-400 text-sm rounded-lg pl-10 pr-4 outline-none transition"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="h-12 px-5 inline-flex items-center justify-center gap-2 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold text-sm rounded-lg shadow-lg shadow-sky-900/30 transition whitespace-nowrap"
+                    className="w-full sm:w-auto h-12 min-h-[48px] px-5 inline-flex items-center justify-center gap-2 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold text-sm rounded-lg shadow-lg shadow-sky-900/30 transition whitespace-nowrap"
                   >
                     Search
                   </button>
@@ -406,13 +406,13 @@ export default function HomePage() {
               <div className="mt-3 flex flex-col sm:flex-row gap-2 w-full max-w-xl">
                 <a
                   href="#tenders"
-                  className="flex-1 h-12 inline-flex items-center justify-center gap-2 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold text-sm rounded-lg shadow-lg shadow-sky-900/30 transition"
+                  className="w-full sm:flex-1 h-12 min-h-[48px] px-5 inline-flex items-center justify-center gap-2 bg-gradient-to-br from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-semibold text-sm rounded-lg shadow-lg shadow-sky-900/30 transition whitespace-nowrap"
                 >
                   Browse Tenders ↓
                 </a>
                 <a
                   href="/subscribe"
-                  className="flex-1 h-12 inline-flex items-center justify-center gap-2 border border-slate-600 hover:border-sky-400 text-slate-200 hover:text-white font-semibold text-sm rounded-lg transition bg-slate-800/40"
+                  className="w-full sm:flex-1 h-12 min-h-[48px] px-5 inline-flex items-center justify-center gap-2 border border-slate-600 hover:border-sky-400 text-slate-200 hover:text-white font-semibold text-sm rounded-lg transition bg-slate-800/40 whitespace-nowrap"
                 >
                   Unlock Pro
                 </a>
