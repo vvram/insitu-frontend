@@ -65,7 +65,7 @@ export default async function sitemap() {
       .filter((t) => t && t.slug && t.status === "publish")
       .map((t) => ({
         url: `${SITE_URL}/tenders/${t.slug}/`,
-        lastModified: formatLastModified(t),
+        lastModified: t.modified || undefined,
         changeFrequency: "daily",
         priority: 0.9,
       }));
